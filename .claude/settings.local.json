@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc:*)",
+      "Bash(for dir:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/usuario/Desktop/Varios/livekit_codigo/livekit/pkg/$dir/**)",
+      "Bash(done)"
+    ]
+  }
+}

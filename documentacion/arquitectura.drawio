@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" version="21.0.0">
+  <diagram name="Arquitectura" id="arch-main">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- TÍTULOS DE SECCIÓN                            -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="lbl_entry" value="ENTRADA" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontStyle=1;fontSize=10;fontColor=#4a9eff;" vertex="1" parent="1">
+          <mxGeometry x="30" y="32" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_svc" value="SERVICIOS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontStyle=1;fontSize=10;fontColor=#4a9eff;" vertex="1" parent="1">
+          <mxGeometry x="30" y="162" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_domain" value="DOMINIO" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontStyle=1;fontSize=10;fontColor=#e94560;" vertex="1" parent="1">
+          <mxGeometry x="30" y="382" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_infra" value="INFRAESTRUCTURA" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontStyle=1;fontSize=10;fontColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="30" y="602" width="140" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- FILA 1: cmd/server                            -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="cmd" value="&lt;b&gt;cmd/server&lt;/b&gt;&lt;br&gt;main.go · commands.go&lt;br&gt;CLI entry point (urfave/cli)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a1a2e;strokeColor=#4a9eff;strokeWidth=2;fontColor=#ffffff;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="30" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- FILA 2: pkg/service (fondo de sección)        -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="svc_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d1526;strokeColor=#4a9eff;strokeWidth=2;opacity=60;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="140" y="150" width="1110" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_label" value="pkg/service" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#4a9eff;" vertex="1" parent="1">
+          <mxGeometry x="150" y="155" width="120" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc_server" value="&lt;b&gt;LivekitServer&lt;/b&gt;&lt;br&gt;orquestador principal&lt;br&gt;HTTP + TURN + lifecycle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16213e;strokeColor=#4a9eff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="155" y="175" width="185" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_roommgr" value="&lt;b&gt;RoomManager&lt;/b&gt;&lt;br&gt;crea salas y sesiones&lt;br&gt;registra RPC servers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16213e;strokeColor=#4a9eff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="355" y="175" width="185" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_rtcsvc" value="&lt;b&gt;RTCService&lt;/b&gt;&lt;br&gt;WebSocket signalling&lt;br&gt;/rtc/v1 handler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16213e;strokeColor=#4a9eff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="555" y="175" width="185" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_egress" value="&lt;b&gt;Egress / Ingress / SIP&lt;/b&gt;&lt;br&gt;grabación, streaming&lt;br&gt;RTMP · WHIP · telefonía" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16213e;strokeColor=#4a9eff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="755" y="175" width="185" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_agent" value="&lt;b&gt;AgentService&lt;/b&gt;&lt;br&gt;workers de IA&lt;br&gt;WHIPService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16213e;strokeColor=#4a9eff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="955" y="175" width="185" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- FILA 3: pkg/routing                           -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="routing_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#080e1a;strokeColor=#e94560;strokeWidth=2;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="140" y="380" width="350" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="routing_label" value="pkg/routing" style="text;html=1;strokeColor=none;fillColor=none;fontStyle=1;fontSize=11;fontColor=#e94560;" vertex="1" parent="1">
+          <mxGeometry x="150" y="385" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="local_router" value="&lt;b&gt;LocalRouter&lt;/b&gt;&lt;br&gt;single-node&lt;br&gt;in-memory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3460;strokeColor=#e94560;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="155" y="410" width="145" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="redis_router" value="&lt;b&gt;RedisRouter&lt;/b&gt;&lt;br&gt;cluster distribuido&lt;br&gt;pub/sub Redis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3460;strokeColor=#e94560;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="410" width="145" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="selector" value="routing/selector · selección de nodo (any · sysload · cpuload · regionaware)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3460;strokeColor=#e94560;fontColor=#aaaaaa;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="155" y="510" width="310" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- FILA 3: pkg/rtc                               -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="rtc_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#110a1f;strokeColor=#c77dff;strokeWidth=2;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="530" y="380" width="430" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="rtc_label" value="pkg/rtc" style="text;html=1;strokeColor=none;fillColor=none;fontStyle=1;fontSize=11;fontColor=#c77dff;" vertex="1" parent="1">
+          <mxGeometry x="540" y="385" width="80" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="room" value="&lt;b&gt;Room&lt;/b&gt;&lt;br&gt;mapa participantes&lt;br&gt;broadcast + timers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#533483;strokeColor=#c77dff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="410" width="125" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="participant" value="&lt;b&gt;Participant&lt;/b&gt;&lt;br&gt;sesión WebRTC&lt;br&gt;pub + sub tracks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#533483;strokeColor=#c77dff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="685" y="410" width="125" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="transport" value="&lt;b&gt;Transport&lt;/b&gt;&lt;br&gt;PeerConnection&lt;br&gt;pion/webrtc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#533483;strokeColor=#c77dff;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="825" y="410" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rtc_sub" value="rtc/types (interfaces) · rtc/signalling · rtc/transport · rtc/dynacast · rtc/supervisor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#533483;strokeColor=#c77dff;fontColor=#aaaaaa;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="545" y="510" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- FILA 3: pkg/sfu                               -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="sfu_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#071510;strokeColor=#52b788;strokeWidth=2;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="380" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sfu_label" value="pkg/sfu" style="text;html=1;strokeColor=none;fillColor=none;fontStyle=1;fontSize=11;fontColor=#52b788;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="385" width="80" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="downtrack" value="&lt;b&gt;DownTrack&lt;/b&gt;&lt;br&gt;WriteRTP (hot path)&lt;br&gt;→ subscriber" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1b4332;strokeColor=#52b788;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="410" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="receiver" value="&lt;b&gt;Receiver + Buffer&lt;/b&gt;&lt;br&gt;RTP desde publisher" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1b4332;strokeColor=#52b788;fontColor=#cccccc;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="475" width="200" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sfu_sub" value="BWE · Pacer · Forwarder · StreamAllocator · LayerSelector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1b4332;strokeColor=#52b788;fontColor=#aaaaaa;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="512" width="200" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- FILA 4: INFRAESTRUCTURA                       -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="config" value="&lt;b&gt;pkg/config&lt;/b&gt;&lt;br&gt;config global&lt;br&gt;(YAML + flags)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2a2a2a;strokeColor=#888888;fontColor=#dddddd;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="140" y="600" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="telemetry" value="&lt;b&gt;pkg/telemetry&lt;/b&gt;&lt;br&gt;Prometheus · webhooks&lt;br&gt;analytics events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2a2a2a;strokeColor=#888888;fontColor=#dddddd;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="600" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_pkg" value="&lt;b&gt;pkg/agent&lt;/b&gt;&lt;br&gt;cliente agentes IA&lt;br&gt;worker management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2a2a2a;strokeColor=#888888;fontColor=#dddddd;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="600" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="clicfg" value="&lt;b&gt;pkg/clientconfiguration&lt;/b&gt;&lt;br&gt;config entregada&lt;br&gt;al SDK cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2a2a2a;strokeColor=#888888;fontColor=#dddddd;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="730" y="600" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="utils" value="&lt;b&gt;pkg/utils&lt;/b&gt;&lt;br&gt;utilidades&lt;br&gt;· version · metric" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2a2a2a;strokeColor=#888888;fontColor=#dddddd;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="940" y="600" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="redis_db" value="&lt;b&gt;Redis&lt;/b&gt;&lt;br&gt;estado distribuido&lt;br&gt;(cluster mode)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#3d0000;strokeColor=#ff6b6b;fontColor=#ffffff;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="600" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- EDGES: CMD → SERVICES                         -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a9eff;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="cmd" target="svc_server" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- EDGES: SERVICE → DOMAIN                       -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="e2" value="inicia sesiones" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a9eff;strokeWidth=1.5;exitX=0.2;exitY=1;exitDx=0;exitDy=0;" edge="1" source="svc_roommgr" target="rtc_bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="enruta mensajes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a9eff;strokeWidth=1.5;exitX=0.1;exitY=1;exitDx=0;exitDy=0;" edge="1" source="svc_roommgr" target="routing_bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="ForwardStats" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4a9eff;strokeWidth=1.5;exitX=0.9;exitY=1;exitDx=0;exitDy=0;" edge="1" source="svc_server" target="sfu_bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- EDGES: DOMAIN → DOMAIN                        -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="e5" value="MessageSink" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#c77dff;strokeWidth=1.5;" edge="1" source="rtc_bg" target="routing_bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="WriteRTP / Subscribe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#c77dff;strokeWidth=1.5;" edge="1" source="rtc_bg" target="sfu_bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="cluster pub/sub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#e94560;strokeWidth=1.5;" edge="1" source="redis_router" target="redis_db" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- EDGES: → INFRAESTRUCTURA                      -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" source="svc_server" target="config" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="svc_server" target="telemetry" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="svc_roommgr" target="agent_pkg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="svc_roommgr" target="clicfg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="routing_bg" target="config" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="routing_bg" target="telemetry" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="rtc_bg" target="telemetry" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="rtc_bg" target="config" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="solo /prometheus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#52b788;strokeWidth=1;dashed=1;" edge="1" source="sfu_bg" target="telemetry" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="embeds config structs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" source="config" target="sfu_bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#888888;strokeWidth=1;" edge="1" source="telemetry" target="config" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
